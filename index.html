@@ -1,0 +1,254 @@
+<!doctype html>
+
+<html lang="tl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BKM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#ffffff;--fg:#0b0b0b;--muted:#666;--card:#fbfbfb;--accent:#000;--radius:16px;--maxw:420px}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Poppins',sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}/* Mobile app frame */
+.app{
+  width:100%;max-width:var(--maxw);margin:0 auto;min-height:100vh;display:flex;flex-direction:column;align-items:center;overflow:hidden;padding:18px 14px 28px
+}
+
+/* Loader */
+#loader{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9999;flex-direction:column;gap:12px}
+#loader.hidden{opacity:0;pointer-events:none;transition:opacity .5s}
+.loader-dot{width:12px;height:12px;border-radius:50%;background:var(--fg);opacity:.12;animation:blink 1s infinite}
+.loader-dot:nth-child(2){animation-delay:.15s}
+.loader-dot:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%{opacity:.12;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}100%{opacity:.12;transform:translateY(0)}}
+
+/* Header */
+header{width:100%;text-align:center;padding:18px 6px}
+.logo{width:0px;height:0px;border-radius:18px;border:2px solid var(--fg);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:22px;margin:0 auto 8px}
+h1{font-family:'Playfair Display',serif;font-size:20px;margin:0;line-height:1;letter-spacing:.4px}
+.tag{font-size:12px;color:var(--muted);margin-top:6px}
+
+/* Card style */
+.card{width:100%;background:var(--card);border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 8px 20px rgba(0,0,0,0.04);text-align:center}
+.card h2{font-family:'Playfair Display',serif;margin-bottom:8px;font-size:16px}
+.lead{font-size:14px;color:var(--fg);line-height:1.55;text-align:center}
+.muted{color:var(--muted);font-size:13px}
+
+/* Buttons */
+.row{display:flex;gap:10px;justify-content:center;align-items:center}
+.btn{padding:10px 14px;border-radius:12px;border:2px solid var(--fg);background:var(--fg);color:var(--bg);font-weight:600;font-size:14px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--fg)}
+.btn.small{padding:8px 10px;font-size:13px}
+
+/* Sections */
+.section-title{font-family:'Playfair Display',serif;font-size:15px;margin-bottom:10px}
+ul{list-style:none;padding:0;margin:0;text-align:left}
+li{margin-bottom:8px;font-size:14px}
+
+.stat{display:flex;flex-direction:column;align-items:center;gap:8px}
+.stat .num{font-size:20px;font-weight:700}
+.stat .desc{font-size:13px;color:var(--muted)}
+
+.goals{display:flex;flex-direction:column;gap:8px}
+.goal{background:#fff;border-radius:10px;padding:10px;border:1px solid #eee;font-weight:600}
+
+.members{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.member{background:#fff;padding:8px 10px;border-radius:10px;border:1px solid #eee;font-size:13px}
+
+.hashtags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tag-pill{background:#fff;padding:8px 10px;border-radius:999px;border:1px solid #eee;font-weight:600;font-size:13px}
+
+footer{width:100%;text-align:center;padding:12px 6px;font-size:12px;color:var(--muted)}
+
+/* Utilities */
+.small-muted{font-size:12px;color:var(--muted);margin-top:6px}
+a.ref{color:var(--fg);text-decoration:underline}
+
+@media (max-width:380px){.logo{width:64px;height:64px;font-size:18px}.card{padding:12px}}
+
+  </style>
+</head>
+<body>
+  <div id="loader">
+    <div style="display:flex;gap:8px"><div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div></div>
+    <div class="small-muted">Loading...</div>
+  </div>  <div class="app" id="app" aria-hidden="true">
+    <header>
+      <div class="logo"></div>
+      <h1>"BABAE, KARAPATAN MO, KAPAYAPAAN NATIN"</h1>
+      <div class="tag">Kapayapaan · Katarungan · Pagkakaisa</div>
+    </header><main style="width:100%">
+
+  <div class="card" id="hero">
+    <div class="lead">CM: Ang kampanyang ito ay naglalayong itaguyod ang karapatan ng kababaihan bilang pundasyon ng kapayapaan, katarungan, at pagkakaisa sa lipunan. Kapag ang kababaihan ay may pantay na oportunidad, naririnig ang kanilang tinig, at ligtas sa karahasan—ang buong bansa ay umuunlad.</div>
+    <div style="height:12px"></div>
+    <div class="row">
+      <button class="btn" id="copyBtn">Kopyahin ang Buong Teksto</button>
+      <button class="btn ghost" id="shareBtn">I-share</button>
+    </div>
+    <div class="small-muted">Mabilis na actions: copy & share</div>
+  </div>
+
+  <div class="card" id="statistics">
+    <h2 class="section-title">STATISTICS</h2>
+    <div class="stat">
+      <div class="num">1 sa 4</div>
+      <div class="desc">Ayon sa PCW (2023): 1 sa bawat 4 na kababaihan sa Pilipinas ay nakaranas ng karahasang pisikal o emosyonal.</div>
+    </div>
+    <div style="height:10px"></div>
+    <div class="stat">
+      <div class="num">16 / 146</div>
+      <div class="desc">WEF (2024): Pilipinas — 16th sa 146 na bansa sa Global Gender Gap Index. Mababang representasyon ng kababaihan sa leadership roles.</div>
+    </div>
+    <div style="height:10px"></div>
+    <div class="stat">
+      <div class="num">Evidence</div>
+      <div class="desc">UN Women: Ang mga bansang may mas mataas na partisipasyon ng kababaihan sa gobyerno ay mas mapayapa at mas maunlad.</div>
+    </div>
+  </div>
+
+  <div class="card" id="goals">
+    <h2 class="section-title">LAYUNIN • GOALS</h2>
+    <div class="goals">
+      <div class="goal">Itaas ang kamalayan sa kahalagahan ng gender equality at women empowerment.</div>
+      <div class="goal">Hikayatin ang mga komunidad na suportahan ang kababaihan laban sa diskriminasyon at karahasan.</div>
+      <div class="goal">Itaguyod ang papel ng kababaihan bilang peacebuilders sa pamilya, paaralan, at lipunan.</div>
+    </div>
+  </div>
+
+  <div class="card" id="message">
+    <h2 class="section-title">OUTTHROUGH MESSAGE</h2>
+    <div class="lead">“Bawat babae ay may boses. Bawat boses ay may kapangyarihang magdala ng pagbabago. Sama-sama nating itaguyod ang lipunang may kapayapaan, katarungan, at pagkakaisa.”</div>
+  </div>
+
+  <div class="card" id="hashtags">
+    <h2 class="section-title">HASHTAGS</h2>
+    <div class="hashtags">
+      <div class="tag-pill">#BabaeKarapatanMo</div>
+      <div class="tag-pill">#KapayapaanAtPagkakaisa</div>
+      <div class="tag-pill">#WomenForPeace</div>
+      <div class="tag-pill">#KatarunganParaSaLahat</div>
+      <div class="tag-pill">#EmpoweredFilipina</div>
+      <div class="tag-pill">#GenderEqualityPH</div>
+    </div>
+  </div>
+
+  <div class="card" id="references">
+    <h2 class="section-title">REFERENCES</h2>
+    <ul>
+      <li><a class="ref" href="https://pcw.gov.ph/statistics-on-filipino-women-and-men/" target="_blank" rel="noreferrer">Philippine Commission on Women (PCW). Facts and Figures on Filipino Women and Men (2023)</a></li>
+      <li><a class="ref" href="https://www.weforum.org/reports/global-gender-gap-report-2024" target="_blank" rel="noreferrer">World Economic Forum. Global Gender Gap Report 2024</a></li>
+      <li><a class="ref" href="https://www.unwomen.org/en/what-we-do/peace-and-security" target="_blank" rel="noreferrer">United Nations Women. Women, Peace, and Security Report (2023)</a></li>
+      <li><a class="ref" href="https://chr.gov.ph" target="_blank" rel="noreferrer">Commission on Human Rights (CHR Philippines). Gender Equality and Women’s Rights (2022)</a></li>
+      <li><a class="ref" href="https://www.undp.org" target="_blank" rel="noreferrer">United Nations Development Programme (UNDP). Gender Equality and Women Empowerment (2023)</a></li>
+    </ul>
+  </div>
+
+  <div class="card" id="members">
+    <h2 class="section-title">Members</h2>
+    <div class="members">
+      <div class="member">Abarquez</div>
+      <div class="member">Escanilla</div>
+      <div class="member">Baculi</div>
+      <div class="member">Hortilano</div>
+      <div class="member">Campomanes</div>
+      <div class="member">Barruca</div>
+      <div class="member">Desucatan</div>
+      <div class="member">Mabitad</div>
+      <div class="member">Osorio</div>
+      <div class="member">Cuizon</div>
+      <div class="member">De Guzman</div>
+      <div class="member">Belecario</div>
+      <div class="member">Ancajas</div>
+      <div class="member">Sol</div>
+      <div class="member">Tapdasan</div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="small-muted">© 2025 BKM Campaign — Built with care</div>
+</footer>
+
+  </div>  <script>
+    /* Full campaign text used for copy/share */
+    const campaignText = `"BABAE, KARAPATAN MO, KAPAYAPAAN NATIN"
+
+CM: Ang kampanyang ito ay naglalayong itaguyod ang karapatan ng kababaihan bilang pundasyon ng kapayapaan, katarungan, at pagkakaisa sa lipunan. Kapag ang kababaihan ay may pantay na oportunidad, naririnig ang kanilang tinig, at ligtas sa karahasan—ang buong bansa ay umuunlad.
+
+STATISTICS:
+- Ayon sa Philippine Commission on Women (PCW, 2023), 1 sa bawat 4 na kababaihan sa Pilipinas ay nakaranas ng karahasang pisikal o emosyonal.
+
+- Batay sa World Economic Forum (2024), ang Pilipinas ay nasa 16th sa 146 na bansa sa Global Gender Gap Index, ngunit nananatiling mababa ang representasyon ng kababaihan sa leadership positions.
+
+- Ipinakita ng UN Women na ang mga bansang may mas mataas na partisipasyon ng kababaihan sa gobyerno ay mas mapayapa at mas maunlad.
+
+LAYUNIN o GOALS:
+- Itaas ang kamalayan sa kahalagahan ng gender equality at women empowerment.
+
+- Hikayatin ang mga komunidad na suportahan ang kababaihan laban sa diskriminasyon at karahasan.
+
+- Itaguyod ang papel ng kababaihan bilang peacebuilders sa pamilya, paaralan, at lipunan.
+
+OUTTHROUGH MESS:
+“Bawat babae ay may boses. Bawat boses ay may kapangyarihang magdala ng pagbabago. Sama-sama nating itaguyod ang lipunang may kapayapaan, katarungan, at pagkakaisa.”
+
+HASHTAGS:
+#BabaeKarapatanMo
+#KapayapaanAtPagkakaisa
+#WomenForPeace
+#KatarunganParaSaLahat
+#EmpoweredFilipina
+#GenderEqualityPH
+
+REFERENCES:
+- Philippine Commission on Women (PCW). (2023). Facts and Figures on Filipino Women and Men. https://pcw.gov.ph/statistics-on-filipino-women-and-men/
+
+- World Economic Forum. (2024). Global Gender Gap Report 2024. https://www.weforum.org/reports/global-gender-gap-report-2024
+
+- United Nations Women. (2023). Women, Peace, and Security Report. https://www.unwomen.org/en/what-we-do/peace-and-security
+
+- Commission on Human Rights (CHR Philippines). (2022). Gender Equality and Women’s Rights in the Philippines. https://chr.gov.ph
+
+- United Nations Development Programme (UNDP). (2023). Gender Equality and Women Empowerment. https://www.undp.org
+
+Members:
+Abarquez, Escanilla, Baculi, Hortilano, Campomanes, Barruca, Desucatan, Mabitad, Osorio, Cuizon, De Guzman, Belecario, Ancajas, Sol, Tapdasan`;
+
+    // Wait until page load to hide loader
+    window.addEventListener('load', ()=>{
+      const loader = document.getElementById('loader');
+      const app = document.getElementById('app');
+      setTimeout(()=>{
+        loader.classList.add('hidden');
+        app.setAttribute('aria-hidden','false');
+      },1000);
+    });
+
+    // Copy to clipboard
+    document.getElementById('copyBtn').addEventListener('click', async ()=>{
+      try{
+        await navigator.clipboard.writeText(campaignText);
+        alert('Na-kopya! Buong teksto ay na-copy sa clipboard.');
+      }catch(err){
+        // fallback
+        const ta = document.createElement('textarea'); ta.value = campaignText; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        alert('Na-kopya (fallback).');
+      }
+    });
+
+    // Share (Web Share API if available)
+    document.getElementById('shareBtn').addEventListener('click', async ()=>{
+      if(navigator.share){
+        try{
+          await navigator.share({title:'Babae Karapatan Mo', text: campaignText, url: window.location.href});
+        }catch(e){console.log(e)}
+      } else {
+        alert('Share not supported sa browser mo — you can copy the text instead.');
+      }
+    });
+
+    // make reference links open in new tab (already target _blank in markup)
+  </script></body>
+        </html>
